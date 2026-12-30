@@ -247,44 +247,6 @@ def commandX11():
         system.delete(0, 2)
         system.insert(0, "11")
 
-# def to_10():
-#     flag = True
-#     index = len(num.get())
-#     prim = num.get().lower()
-#     sys = int(system.get())
-#     for i in range(len(prim)):
-#         try:
-#             if int(prim[i]) >= sys:
-#                 num.delete(0, index)
-#                 num.insert(0, "Ошибка")
-#                 flag = False
-#         except:
-#             if prim[i] in let.keys():
-#                 if let[prim[i]] >= sys:
-#                     num.delete(0, index)
-#                     num.insert(0, "Ошибка")
-#                     flag = False
-#     sum = 0
-#     j = 0
-#     if flag:
-#         if prim.find(".") == -1:
-#             for i in range(len(prim) - 1, -1, -1):
-#                 try:
-#                     sum += int(prim[j]) * (sys**i)
-#                     j+=1
-#                 except:
-#                     try:
-#                         sum += let[prim[j]] * (sys**i)
-#                         j+=1
-#                     except:
-#                         num.delete(0, 40)
-#                         num.insert(0, "Ошибка")
-
-#             if sum != 0:
-#                 num.delete(0, index)
-#                 num.insert(0, str(sum))
-#                 system.delete(0, 2)
-#                 system.insert(0, "10")
 
 def to_10():
     flag = True
