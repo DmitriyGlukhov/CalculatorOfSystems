@@ -4,17 +4,20 @@ import os
 from tkinter import ttk
 import math
 
+
 def get_resource_path(relative_path):
     if hasattr(sys, '_MEIPASS'):
         return os.path.join(sys._MEIPASS, relative_path)
     return os.path.join(os.path.abspath("."), relative_path)
+
 
 root = Tk()
 root.title("Калькулятор систем счисления")
 icon_path = get_resource_path("icon.ico")
 root.iconbitmap(icon_path)
 root.geometry("500x400")
-spis = ["1", "4", "7", ".", "2", "5", "8", "0", "3", "6", "9", "CE", "X2", "X6", "X10", "X14", "X3", "X7", "X11", "X15", "X4", "X8", "X12", "X16", "X5", "X9", "X13", "X17"]
+spis = ["1", "4", "7", ".", "2", "5", "8", "0", "3", "6", "9", "CE", "X2", "X6", "X10", "X14", "X3", "X7", "X11", "X15",
+        "X4", "X8", "X12", "X16", "X5", "X9", "X13", "X17"]
 
 let = {"a": 10,
        "b": 11,
@@ -42,54 +45,67 @@ system.insert(0, "10")
 num.grid(row=0, column=0, columnspan=5, rowspan=1, sticky=NSEW)
 system.grid(column=5, row=0, columnspan=2, rowspan=1, padx=1, pady=1, sticky=NSEW)
 
+
 def command0():
     index = len(num.get())
     num.insert(index, "0")
+
 
 def command1():
     index = len(num.get())
     num.insert(index, "1")
 
+
 def command2():
     index = len(num.get())
     num.insert(index, "2")
+
 
 def command3():
     index = len(num.get())
     num.insert(index, "3")
 
+
 def command4():
     index = len(num.get())
     num.insert(index, "4")
+
 
 def command5():
     index = len(num.get())
     num.insert(index, "5")
 
+
 def command6():
     index = len(num.get())
     num.insert(index, "6")
+
 
 def command7():
     index = len(num.get())
     num.insert(index, "7")
 
+
 def command8():
     index = len(num.get())
     num.insert(index, "8")
+
 
 def command9():
     index = len(num.get())
     num.insert(index, "9")
 
+
 def command_point():
     index = len(num.get())
     num.insert(index, ".")
+
 
 def commandCE():
     index = len(num.get())
     num.delete(0, index)
     num.insert(0, "0")
+
 
 def commandX10():
     index = len(num.get())
@@ -102,6 +118,7 @@ def commandX10():
         num.insert(0, str(result))
         system.delete(0, 2)
         system.insert(0, "10")
+
 
 def commandX2():
     index = len(num.get())
@@ -119,6 +136,7 @@ def commandX2():
         system.delete(0, 2)
         system.insert(0, "2")
 
+
 def commandX3():
     index = len(num.get())
     if to_10() is not None:
@@ -134,6 +152,7 @@ def commandX3():
         num.insert(0, str(result))
         system.delete(0, 2)
         system.insert(0, "3")
+
 
 def commandX4():
     index = len(num.get())
@@ -151,6 +170,7 @@ def commandX4():
         system.delete(0, 2)
         system.insert(0, "4")
 
+
 def commandX5():
     index = len(num.get())
     if to_10() is not None:
@@ -166,6 +186,7 @@ def commandX5():
         num.insert(0, str(result))
         system.delete(0, 2)
         system.insert(0, "5")
+
 
 def commandX6():
     index = len(num.get())
@@ -183,6 +204,7 @@ def commandX6():
         system.delete(0, 2)
         system.insert(0, "6")
 
+
 def commandX7():
     index = len(num.get())
     if to_10() is not None:
@@ -198,6 +220,7 @@ def commandX7():
         num.insert(0, str(result))
         system.delete(0, 2)
         system.insert(0, "7")
+
 
 def commandX8():
     index = len(num.get())
@@ -215,6 +238,7 @@ def commandX8():
         system.delete(0, 2)
         system.insert(0, "8")
 
+
 def commandX9():
     index = len(num.get())
     if to_10() is not None:
@@ -230,6 +254,7 @@ def commandX9():
         num.insert(0, str(result))
         system.delete(0, 2)
         system.insert(0, "9")
+
 
 def commandX11():
     index = len(num.get())
@@ -270,12 +295,12 @@ def to_10():
         if prim.find(".") == -1:
             for i in range(len(prim) - 1, -1, -1):
                 try:
-                    sum += int(prim[j]) * (sys**i)
-                    j+=1
+                    sum += int(prim[j]) * (sys ** i)
+                    j += 1
                 except:
                     if prim[j] in let.keys():
-                        sum += let[prim[j]] * (sys**i)
-                        j+=1
+                        sum += let[prim[j]] * (sys ** i)
+                        j += 1
                     else:
                         return None
         else:
@@ -284,28 +309,29 @@ def to_10():
             prim = spis1[0]
             for i in range(len(prim) - 1, -1, -1):
                 try:
-                    sum += int(prim[j]) * (sys**i)
-                    j+=1
+                    sum += int(prim[j]) * (sys ** i)
+                    j += 1
                 except:
                     if prim[j] in let.keys():
-                        sum += let[prim[j]] * (sys**i)
-                        j+=1
+                        sum += let[prim[j]] * (sys ** i)
+                        j += 1
                     else:
                         return None
             j = 0
-            for i in range(-1, (len(frac)+1)*-1, -1):
+            for i in range(-1, (len(frac) + 1) * -1, -1):
                 try:
-                    sum += int(frac[j]) * (sys**i)
-                    j+=1
+                    sum += int(frac[j]) * (sys ** i)
+                    j += 1
                 except:
                     if frac[j] in let.keys():
-                        sum += let[frac[j]] * (sys**i)
-                        j+=1
+                        sum += let[frac[j]] * (sys ** i)
+                        j += 1
                     else:
                         return None
         if sum != 0:
             return sum
-            
+
+
 def to_other_system(num, sys):
     result = ""
     result_frac = ""
@@ -313,10 +339,10 @@ def to_other_system(num, sys):
     flag = False
     if str(num).find(".") == -1:
         while num > sys:
-            result += str(num%sys)
+            result += str(num % sys)
             num = num // sys
         result += str(num)
-        for i in range(len(result)-1, -1, -1):
+        for i in range(len(result) - 1, -1, -1):
             result_print += result[i]
         return result_print
     elif str(num).find(".") != -1 and str(num).split(".")[1] != 0:
@@ -330,9 +356,9 @@ def to_other_system(num, sys):
                 result += nums[int(intanger) % sys]
             intanger = int(intanger) // sys
         result += str(intanger)
-        for i in range(len(result)-1, -1, -1):
+        for i in range(len(result) - 1, -1, -1):
             result_print += result[i]
-        frac = float("0."+ frac)
+        frac = float("0." + frac)
         i = 0
         while True:
             i += 1
@@ -353,7 +379,6 @@ def to_other_system(num, sys):
                 return f"{result_print}.{result_frac}"
         else:
             return result_print
-
 
 
 b1 = ttk.Button(text=spis[0], command=command1)
@@ -385,18 +410,18 @@ bX9 = ttk.Button(text=spis[25])
 bX13 = ttk.Button(text=spis[26])
 bX17 = ttk.Button(text=spis[27])
 
-b1.grid(row=0+1, column=0, padx=1, pady=1, sticky=NSEW)
-b2.grid(row=0+1, column=1, padx=1, pady=1, sticky=NSEW)
-b3.grid(row=0+1, column=2, padx=1, pady=1, sticky=NSEW)
-b4.grid(row=1+1, column=0, padx=1, pady=1, sticky=NSEW)
-b5.grid(row=1+1, column=1, padx=1, pady=1, sticky=NSEW)
-b6.grid(row=1+1, column=2, padx=1, pady=1, sticky=NSEW)
-b7.grid(row=2+1, column=0, padx=1, pady=1, sticky=NSEW)
-b8.grid(row=2+1, column=1, padx=1, pady=1, sticky=NSEW)
-b9.grid(row=2+1, column=2, padx=1, pady=1, sticky=NSEW)
-b0.grid(row=3+1, column=1, padx=1, pady=1, sticky=NSEW)
-b_point.grid(row=3+1, column=0, padx=1, pady=1, sticky=NSEW)
-bCE.grid(row=3+1, column=2, padx=1, pady=1, sticky=NSEW)
+b1.grid(row=0 + 1, column=0, padx=1, pady=1, sticky=NSEW)
+b2.grid(row=0 + 1, column=1, padx=1, pady=1, sticky=NSEW)
+b3.grid(row=0 + 1, column=2, padx=1, pady=1, sticky=NSEW)
+b4.grid(row=1 + 1, column=0, padx=1, pady=1, sticky=NSEW)
+b5.grid(row=1 + 1, column=1, padx=1, pady=1, sticky=NSEW)
+b6.grid(row=1 + 1, column=2, padx=1, pady=1, sticky=NSEW)
+b7.grid(row=2 + 1, column=0, padx=1, pady=1, sticky=NSEW)
+b8.grid(row=2 + 1, column=1, padx=1, pady=1, sticky=NSEW)
+b9.grid(row=2 + 1, column=2, padx=1, pady=1, sticky=NSEW)
+b0.grid(row=3 + 1, column=1, padx=1, pady=1, sticky=NSEW)
+b_point.grid(row=3 + 1, column=0, padx=1, pady=1, sticky=NSEW)
+bCE.grid(row=3 + 1, column=2, padx=1, pady=1, sticky=NSEW)
 bX2.grid(row=1, column=3, padx=1, pady=1, sticky=NSEW)
 bX3.grid(row=1, column=4, padx=1, pady=1, sticky=NSEW)
 bX4.grid(row=1, column=5, padx=1, pady=1, sticky=NSEW)
